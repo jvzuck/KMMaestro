@@ -1,0 +1,57 @@
+# ==================================================================================================
+# GENERAL SETTINGS
+# ==================================================================================================
+
+# Package type. Must be plugin4 for plugins.
+type: plugin4
+
+# Name that identifies the plugin.
+name: KMMaestro
+
+# Plugin name that is shown to the user.
+displayName: KM Maestro
+
+# Short description of the plugin.
+description: Run Keyboard Maestro macros from your Loupedeck CT or Live. Pick any macro from a dropdown (filtered by group) and pass it a parameter, browse your whole macro library from one button, turn a dial to run a macro with the tick count as its parameter, and show Keyboard Maestro variables live on buttons and dials. Mac only. Independent project, not made by or affiliated with Stairways Software.
+
+# Name of the plugin library file.
+pluginFileName: KMMaestroPlugin.dll
+
+# Plugin version.
+version: 1.0
+
+# Author of the plugin. The author can be a company or an individual developer.
+author: jvzuck
+
+# Copyright information.
+copyright: Copyright © 2026 jvzuck. MIT License.
+
+
+# ==================================================================================================
+# PLUGIN PROPERTIES
+# ==================================================================================================
+
+# Keyboard Maestro is Mac only, so there is no pluginFolderWin.
+pluginFolderMac: bin
+
+# List of devices the plugin is optimized for.
+supportedDevices:
+    # LoupedeckCtFamily covers the following devices: Loupedeck CT, Live and Live S.
+    - LoupedeckCtFamily
+
+# List of plugin capabilities. None: this is a universal plugin, not tied to one application.
+#pluginCapabilities:
+#    - HasApplication
+
+# Minimum Logi Plugin Service version supported by the plugin.
+minimumLoupedeckVersion: 6.4
+
+
+# ==================================================================================================
+# LOUPEDECK MARKETPLACE SETTINGS
+# ==================================================================================================
+
+license: MIT
+licenseUrl: https://opensource.org/licenses/MIT
+supportPageUrl: https://github.com/jvzuck/KMMaestro/issues
+homePageUrl: https://github.com/jvzuck/KMMaestro

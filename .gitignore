@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+src/bin/
+src/obj/
+
+# Packaged plugins (attach these to GitHub Releases instead)
+*.lplug4
+*.lplug4.sav
+*.zip
+
+# Visual Studio / editor files
+.vs/
+*.user
+*.suo
+
+# Private notes and Mac clutter
+CLAUDE.local.md
+.claude/settings.local.json
+.DS_Store
