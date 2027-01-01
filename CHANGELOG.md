@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0 (unreleased)
+## 1.0
 
 - First version: Run Macro, Macro Browser, Macro Dial and Variable Button.
 - Switched-off macros and groups are recognized: buttons show "Macro is off" or "Group is off", the Macro Browser dims them, and the dropdowns mark them "(off)".

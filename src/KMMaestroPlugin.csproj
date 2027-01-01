@@ -20,6 +20,10 @@
     <OutputPath>$(BaseOutputPath)$(Configuration)\bin\</OutputPath>
 
     <PluginShortName>KMMaestro</PluginShortName>
+
+    <!-- Keep the builder's own folder path out of the built files. -->
+    <PathMap>$(MSBuildProjectDirectory)=/_/src</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>
 
   <ItemGroup>
