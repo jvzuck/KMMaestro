@@ -185,7 +185,7 @@ namespace Loupedeck.KMMaestroPlugin
         }
 
         // The library is a plist: a dict whose MacroGroups array holds group dicts, each with Name,
-        // UID, an optional Enabled flag and a Macros array of macro dicts (Name, UID, Enabled).
+        // UID and a Macros array of macro dicts (Name, UID). Switched-off ones have IsActive = false.
         // Smart groups have no Macros array and are skipped.
         private static List<KmGroup> ParseLibrary(String xml)
         {
@@ -214,7 +214,7 @@ namespace Loupedeck.KMMaestroPlugin
                 {
                     Uid = Text(g, "UID") ?? "",
                     Name = Text(g, "Name") ?? "Untitled Macro Group",
-                    Enabled = Flag(g, "Enabled", true),
+                    Enabled = IsOn(g),
                 };
 
                 foreach (var m in macroArray.ChildNodes.OfType<XmlElement>().Where(e => e.Name == "dict"))
@@ -231,7 +231,7 @@ namespace Loupedeck.KMMaestroPlugin
                         Name = Text(m, "Name") ?? "Untitled Macro",
                         Group = group.Name,
                         GroupUid = group.Uid,
-                        Enabled = Flag(m, "Enabled", true),
+                        Enabled = IsOn(m),
                         GroupEnabled = group.Enabled,
                     });
                 }
@@ -243,6 +243,10 @@ namespace Loupedeck.KMMaestroPlugin
             groups.Sort((a, b) => String.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
             return groups;
         }
+
+        // Keyboard Maestro marks switched-off groups and macros with IsActive = false, and leaves the
+        // key out when they are on. Enabled is checked too, in case another version writes that.
+        private static Boolean IsOn(XmlElement dict) => Flag(dict, "IsActive", true) && Flag(dict, "Enabled", true);
 
         // The element that follows <key>name</key> in a plist dict.
         private static XmlNode Value(XmlElement dict, String key)
@@ -327,6 +331,13 @@ namespace Loupedeck.KMMaestroPlugin
             if (known != null && (!known.Enabled || !known.GroupEnabled))
             {
                 this.Fail(key, known.Enabled ? "Group is off" : "Macro is off");
+                return false;
+            }
+
+            // Talking to the Engine would launch it, so check first.
+            if (!EngineRunning())
+            {
+                this.Fail(key, "KM not running");
                 return false;
             }
 
@@ -471,7 +482,7 @@ namespace Loupedeck.KMMaestroPlugin
 
         public void SetVariable(String variable, String value)
         {
-            if (String.IsNullOrWhiteSpace(variable))
+            if (String.IsNullOrWhiteSpace(variable) || !EngineRunning())
             {
                 return;
             }
@@ -582,7 +593,7 @@ namespace Loupedeck.KMMaestroPlugin
             }
         }
 
-        // Checked before polling so the plugin never launches Keyboard Maestro on its own.
+        // Checked before every script sent to the Engine, so the plugin never launches Keyboard Maestro.
         private static Boolean EngineRunning()
         {
             try
